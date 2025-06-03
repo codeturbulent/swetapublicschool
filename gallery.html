@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweta Public School FBD</title>
+    <link rel="stylesheet" href="contents/style.css" />
+    <link rel="shortcut icon" href="images/logo1.png" type="image/x-icon" />
+
+ </head>
+
+  <body>
+    <!-- header -->
+    <div class="header" id="header"></div>
+    <p></p>
+    <div class="container" id="cont">
+      <div class="cont">
+        <div class="detail" style="width:92vw">
+          <h1>School Photo Gallery</h1>
+          <div id="gallery">
+          <div id="imageview">
+           
+          </div>
+          </div>
+          
+          <div id="imageslider"></div>
+        </div>
+        <div class="news" style="display: none">
+          <h1>What's New in School</h1>
+          <h2 style="display: none" id="count"></h2>
+          <div class="show" id="eventcont"></div>
+        </div>
+      </div>
+      <div class="fcont" id="chairman"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </body>
+
+  <script src="contents/extra.js"></script>
+  <script src="contents/script.js"></script>
+  <script src="contents/gallery.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Get references to the iframes
+      var iframe1 = document.getElementById('iframe1');
+      var iframe2 = document.getElementById('iframe2');
+
+      if (iframe1 && iframe2) {
+          // Access the contentWindow of iframe1
+          var iframe1Window = iframe1.contentWindow;
+
+          // Access the document of iframe1
+          var iframe1Document = iframe1.contentDocument || iframe1.contentWindow.document;
+
+          // Get the link from iframe1
+          var linkInIframe1 = iframe1Document.querySelector('a');
+
+          // Access the contentWindow of iframe2
+          var iframe2Window = iframe2.contentWindow;
+
+          // Access the document of iframe2
+          var iframe2Document = iframe2.contentDocument || iframe2.contentWindow.document;
+
+          // Open the link from iframe1 in iframe2
+          iframe2Window.location.href = linkInIframe1.href;
+      } else {
+          console.error('One or both iframes not found.');
+      }
+  });
+  </script>
+</html>

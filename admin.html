@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweta Public School FBD</title>
+    <link rel="shortcut icon" href="images/logo1.png" type="image/x-icon">
+</head>
+
+<style type="text/css">
+    .Form {
+   
+        max-width: 400px;
+        margin: 10px auto;
+        padding: 16px;
+        background: #f7f7f700;
+    }
+
+    .Form h1 {
+        background: #1D3143;
+        padding: 20px 0;
+        font-size: 140%;
+        font-weight: 300;
+        text-align: center;
+        color: #fff;
+        margin: -16px -16px 16px -16px;
+    }
+
+    .Form input{
+        outline: none;
+        box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        width: 100%;
+        background: #ffffff4a;
+        margin-bottom: 4%;
+        border: 1px solid #ccc;
+        padding: 3px;
+        color: #ffffff;
+        font-size: 20px ;
+    }
+
+   
+
+    .Form button{
+        box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        width: 100%;
+        padding: 3%;
+        background: #1D3143;
+        border-bottom: 2px solid #1D3143;
+        border-top-style: none;
+        border-right-style: none;
+        border-left-style: none;
+        color: #fff;
+    }
+
+    .Form button:hover {
+        background: #4a8dc6;
+    }
+    .Form input[type="textarea"]{
+        height: 200px;
+        text-align: start;
+        padding-top: 0%;
+    }
+</style>
+<link rel="stylesheet" href="contents/style.css" />
+
+<body> <!-- header -->
+
+    <div class="header" id="header">
+    </div>
+    </div>
+    <!-- hidden menu -->
+
+
+
+    <div class="container" id="cont">
+        <div class="cont">
+
+            <div class=" news">
+                <h1>Form
+                </h1>
+                <form class=" Form show" action="#">
+                   
+                    <input type="text" id="title"  value="" minlength="5" required placeholder="Title" />
+                    <br>
+                    <input type="textarea" id="description" minlength="20" maxlength="" value="" required placeholder="Description" />
+                    <br>
+                    <input  id="url" type="text" value="" placeholder="Url">
+                    <br>
+                    <button  onclick="post()" >Send</button>
+                </form>
+            </div>
+<h1 id="count">1</h1>
+         
+        </div>
+        <div class="cont">
+        
+
+            <div class="news">
+                <h1>What's New in School
+                </h1><h2 style="display: none;" id="count" ></h2>
+                <div class="show" id="eventcont">
+                   
+                
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="fcont" id="chairman">
+        </div>
+    </div>
+
+    <!-- getting footer externaly -->
+    <footer class="footer" id="footer">
+
+    </footer>
+</body>
+<script src="contents/extra.js"></script>
+<script src="contents/script.js"></script>
+<script>
+function post(){
+    var title=document.getElementById("title");
+    var discription=document.getElementById("description");
+    var url=document.getElementById("url");
+    functionpost(title.value , discription.value ,url.value)
+    alert("Data Has Been Sent")
+    title.value=""
+    discription.value=""
+    url.value=""
+    fetch("https://api.sheetson.com/v2/sheets/SchoolUpdates/2", {
+        method: "PUT",
+        headers: {
+            "Authorization": "Bearer b48pjAWAVqvhmAneRCKJVqwvJKPRwsc8q75eM2M2HNI8txOMnsgQdb5DoMQ",
+            "X-Spreadsheet-count":"1_z0caaB-zl5mPXJhCzjB2ZFpQeL5DmaWo6hZ3VGIMqM",
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({"Dont_Change" : parseInt(document.getElementById("count").innerText)})
+      }).then(r => r.json())
+      .then(result => console.log(result))
+}
+
+  
+function functionpost(Tit,Disc,Ur){
+    var months = ["zero","Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    var seq=parseInt(document.getElementById("count").innerText);
+    const d = new Date()
+    var date = d.getDate()+" "+months[d.getMonth()]+"<br>"+d.getFullYear()
+    var time = d.getHours()+":"+d.getMinutes()+":"+d.getSeconds()
+    console.log(date)
+    fetch("https://api.sheetson.com/v2/sheets/SchoolUpdates", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer b48pjAWAVqvhmAneRCKJVqwvJKPRwsc8q75eM2M2HNI8txOMnsgQdb5DoMQ",
+    "X-Spreadsheet-Id": "1_z0caaB-zl5mPXJhCzjB2ZFpQeL5DmaWo6hZ3VGIMqM",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ Sequences:seq ,Date:date ,Time:time,Title:Tit.toUpperCase(),Discription:Disc,	Url:Ur })
+}).then(r => r.json())
+.then(result => console.log(result))
+}
+</script>
+
+ 
+</html>
